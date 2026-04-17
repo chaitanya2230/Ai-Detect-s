@@ -1,0 +1,18 @@
+{
+  "acne": {
+    "duration": "Mild acne resolves in 1–2 weeks; moderate to severe cases may take 6–8 weeks or longer with treatment.",
+    "precautions": "Wash face twice daily with a gentle cleanser. Avoid touching or popping pimples. Use non-comedogenic moisturizers. Apply benzoyl peroxide or salicylic acid as directed. Consult a dermatologist for persistent acne."
+  },
+  "eczema": {
+    "duration": "Eczema is a chronic condition; flare-ups last weeks to months. With treatment, symptoms improve within 2–4 weeks.",
+    "precautions": "Moisturize skin at least twice daily. Avoid harsh soaps, detergents, and known triggers. Use prescribed topical corticosteroids during flare-ups. Wear loose, breathable cotton clothing. Keep nails short to reduce scratching damage."
+  },
+  "psoriasis": {
+    "duration": "Psoriasis is a lifelong condition with flare-ups lasting weeks to months. Managed with ongoing treatment.",
+    "precautions": "Keep skin moisturized with thick creams. Avoid skin injuries, infections, and stress triggers. Get adequate sunlight exposure (limit to 10–15 minutes). Do not smoke or consume alcohol excessively. Follow prescribed medicated shampoo or cream routines."
+  },
+  "nail_fungus": {
+    "duration": "Nail fungal infections take 6–18 months to fully clear. Antifungal medications can take several weeks to show improvement.",
+    "precautions": "Keep nails clean, dry, and trimmed short. Wear breathable footwear and moisture-wicking socks. Avoid walking barefoot in public places. Do not share nail clippers or footwear. Apply prescribed antifungal nail lacquer or oral medication as directed."
+  }
+}

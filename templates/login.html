@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – Skin & Nail AI Detector</title>
+  <meta name="description" content="Login to Skin & Nail AI Detector – AI-powered skin disease detection app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/auth.css" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="auth-container">
+    <!-- Logo / brand -->
+    <div class="brand">
+      <div class="brand-icon">🧬</div>
+      <h1 class="brand-title" id="txt-title">Skin &amp; Nail AI Detector</h1>
+      <p class="brand-sub" id="txt-subtitle">AI-Powered Disease Detection</p>
+    </div>
+
+    <!-- Language selector -->
+    <div class="lang-row">
+      <label for="lang-select" id="txt-language">Language</label>
+      <select id="lang-select" onchange="changeLanguage(this.value)">
+        <option value="en">🇬🇧 English</option>
+        <option value="hi">🇮🇳 हिंदी</option>
+        <option value="te">🇮🇳 తెలుగు</option>
+      </select>
+    </div>
+
+    <!-- Login card -->
+    <div class="auth-card" id="login-card">
+      <h2 class="card-heading" id="txt-welcome">Welcome back!</h2>
+
+      <div class="form-group">
+        <label for="email" id="txt-email-label">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password" id="txt-password-label">Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <div class="msg-box" id="msg-box"></div>
+
+      <button class="btn-primary" id="login-btn" onclick="doLogin()">
+        <span id="txt-login">Login</span>
+      </button>
+
+      <p class="switch-link">
+        <span id="txt-no-account">Don't have an account?</span>
+        <a href="/signup" id="txt-signup">Sign Up</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="/static/js/lang.js"></script>
+  <script>
+    // ── Login Logic ────────────────────────────────────────────────────────
+    async function doLogin() {
+      const email    = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const btn      = document.getElementById("login-btn");
+      const msgBox   = document.getElementById("msg-box");
+
+      if (!email || !password) {
+        showMsg(t("error_fill"), "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>';
+
+      try {
+        const res  = await fetch("/login", {
+          method : "POST",
+          headers: { "Content-Type": "application/json" },
+          body   : JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          showMsg("✅ Login successful! Redirecting...", "success");
+          setTimeout(() => window.location.href = "/home", 800);
+        } else {
+          showMsg(t(data.error || "error_login"), "error");
+          btn.disabled = false;
+          btn.innerHTML = `<span id="txt-login">${t("login")}</span>`;
+        }
+      } catch (err) {
+        showMsg("Server error. Please try again.", "error");
+        btn.disabled = false;
+        btn.innerHTML = `<span id="txt-login">${t("login")}</span>`;
+      }
+    }
+
+    function showMsg(msg, type) {
+      const box = document.getElementById("msg-box");
+      box.textContent  = msg;
+      box.className    = `msg-box ${type}`;
+    }
+
+    // Allow pressing Enter to submit
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter") doLogin();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – Skin & Nail AI Detector</title>
+  <meta name="description" content="Create a free account to start detecting skin and nail diseases with AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/auth.css" />
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="auth-container">
+    <div class="brand">
+      <div class="brand-icon">🧬</div>
+      <h1 class="brand-title" id="txt-title">Skin &amp; Nail AI Detector</h1>
+      <p class="brand-sub" id="txt-subtitle">AI-Powered Disease Detection</p>
+    </div>
+
+    <!-- Language selector -->
+    <div class="lang-row">
+      <label for="lang-select" id="txt-language">Language</label>
+      <select id="lang-select" onchange="changeLanguage(this.value)">
+        <option value="en">🇬🇧 English</option>
+        <option value="hi">🇮🇳 हिंदी</option>
+        <option value="te">🇮🇳 తెలుగు</option>
+      </select>
+    </div>
+
+    <!-- Signup card -->
+    <div class="auth-card">
+      <h2 class="card-heading" id="txt-signup-title">Create Account</h2>
+
+      <div class="form-group">
+        <label for="name" id="txt-name-label">Full Name</label>
+        <input type="text" id="name" placeholder="John Doe" autocomplete="name" />
+      </div>
+
+      <div class="form-group">
+        <label for="email" id="txt-email-label">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password" id="txt-password-label">Password</label>
+        <input type="password" id="password" placeholder="Min 6 characters" autocomplete="new-password" />
+      </div>
+
+      <div class="msg-box" id="msg-box"></div>
+
+      <button class="btn-primary" id="signup-btn" onclick="doSignup()">
+        <span id="txt-signup-btn">Sign Up</span>
+      </button>
+
+      <p class="switch-link">
+        <span id="txt-has-account">Already have an account?</span>
+        <a href="/login" id="txt-login-link">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="/static/js/lang.js"></script>
+  <script>
+    async function doSignup() {
+      const name     = document.getElementById("name").value.trim();
+      const email    = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const btn      = document.getElementById("signup-btn");
+
+      if (!name || !email || !password) {
+        showMsg(t("error_fill"), "error");
+        return;
+      }
+      if (password.length < 6) {
+        showMsg("Password must be at least 6 characters.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>';
+
+      try {
+        const res  = await fetch("/signup", {
+          method : "POST",
+          headers: { "Content-Type": "application/json" },
+          body   : JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          showMsg(t("success_signup"), "success");
+          setTimeout(() => window.location.href = "/login", 1200);
+        } else {
+          showMsg(t(data.error || "error_fill"), "error");
+          btn.disabled = false;
+          btn.innerHTML = `<span id="txt-signup-btn">${t("signup")}</span>`;
+        }
+      } catch (err) {
+        showMsg("Server error. Please try again.", "error");
+        btn.disabled = false;
+        btn.innerHTML = `<span id="txt-signup-btn">${t("signup")}</span>`;
+      }
+    }
+
+    function showMsg(msg, type) {
+      const box = document.getElementById("msg-box");
+      box.textContent = msg;
+      box.className   = `msg-box ${type}`;
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter") doSignup();
+    });
+  </script>
+</body>
+</html>
